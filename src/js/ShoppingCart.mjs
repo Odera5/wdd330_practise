@@ -20,7 +20,16 @@ function cartItemTemplate(item) {
 }
 
 export function renderCartContents() {
-  const cartItems = getLocalStorage("so-cart");
+  const cartItems = getLocalStorage("so-cart") || [];
+  if (cartItems.length > 0) {
+    document.querySelector(".cart-footer").classList.add("visible");
+  } else {
+    document.querySelector(".cart-footer").classList.remove("visible");
+  }
   const htmlItems = cartItems.map(cartItemTemplate);
+  document.querySelector(".cart-empty").textContent =
+    cartItems.length === 0 ? "Your cart is empty." : "";
+  document.querySelector(".cart-total").textContent =
+    `Total: $${cartItems.reduce((total, item) => total + item.FinalPrice, 0).toFixed(2)}`;
   document.querySelector(".product-list").innerHTML = htmlItems.join("");
 }
