@@ -8,7 +8,7 @@
 
     <title>Sleep Outside | Checkout</title>
 
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="../css/style.css" />
     <script src="../js/checkout.js" type="module"></script>
   </head>
 
@@ -16,8 +16,83 @@
     <header class="divider" id="header"></header>
 
     <main class="divider">
+      <p class="success hide"></p>
       <section class="products">
         <h2>Review & Place your Order</h2>
+      </section>
+      <section class="form-section">
+        <form name="formElement">
+          <fieldset>
+            <legend>Personal information</legend>
+            <label for="first-name">First name:</label>
+            <input type="text" required id="first-name" name="fname" />
+            <label for="last-name">Last name:</label>
+            <input type="text" required id="last-name" name="lname" />
+          </fieldset>
+          <fieldset>
+            <legend>Address</legend>
+            <label for="street-address">Street address:</label>
+            <input type="text" required id="street-address" name="street" />
+            <label for="city">City:</label>
+            <input type="text" required id="city" name="city" />
+            <label for="state">State:</label>
+            <input type="text" required id="state" name="state" />
+            <label for="zipcode">Zip code:</label>
+            <input
+              type="text"
+              id="zipcode"
+              required
+              name="zip"
+              inputmode="numeric"
+              autocomplete="postal-code"
+            />
+          </fieldset>
+          <fieldset>
+            <legend>Payment information</legend>
+            <label for="card-number">Credit card number</label>
+            <input
+              type="text"
+              id="card-number"
+              required
+              name="cardNumber"
+              inputmode="numeric"
+              autocomplete="cc-number"
+            />
+            <label for="date">Expiration Date (MM/YY)</label>
+            <input
+              type="text"
+              id="date"
+              name="expiration"
+              placeholder="MM/YY"
+              pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+              maxlength="5"
+              required
+              autocomplete="cc-exp"
+            />
+            <label for="security">Security Code</label>
+            <input
+              type="text"
+              id="security"
+              required
+              name="code"
+              inputmode="numeric"
+            />
+          </fieldset>
+          <fieldset>
+            <legend>Order summary</legend>
+            <p>Subtotal: <span class="subtotal"></span></p>
+            <p>Tax: <span class="tax">6%</span></p>
+            <p>
+              Shipping Estimate:
+              <span class="shipping">
+                $10 for the first item plus $2 for each additional item after
+                that.</span
+              >
+            </p>
+            <p>Order Total: <span class="total"></span></p>
+          </fieldset>
+          <button type="submit" id="checkoutSubmit">Checkout</button>
+        </form>
       </section>
     </main>
 

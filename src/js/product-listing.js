@@ -1,4 +1,4 @@
-import ProductData from "./ProductData.mjs";
+import ExternalServices from "./ExternalServices.mjs";
 import { ProductList } from "./ProductList.mjs";
 import { loadHeaderFooter } from "./utils.mjs";
 
@@ -7,7 +7,7 @@ const params = new URLSearchParams(queryString);
 const category = params.get("category");
 console.log(category);
 
-const dataSource = new ProductData();
+const dataSource = new ExternalServices();
 
 console.log(dataSource);
 const productListTitle = document.querySelector(".product h2");
