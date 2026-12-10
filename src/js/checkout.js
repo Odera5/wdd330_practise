@@ -1,8 +1,13 @@
 import { loadHeaderFooter, getLocalStorage } from "./utils.mjs";
 import CheckoutProcess from "./CheckoutProcess.mjs";
 
-const item = getLocalStorage("so-cart");
-const checkout = new CheckoutProcess(item);
-checkout.itemSubtotal();
-// checkout.orderTotal();
+const order = new CheckoutProcess("so-cart");
+order.init();
+// order.orderTotal();
 loadHeaderFooter();
+// listening for click on the button
+document.querySelector("#checkoutSubmit").addEventListener("click", (e) => {
+  e.preventDefault();
+
+  order.checkout();
+});

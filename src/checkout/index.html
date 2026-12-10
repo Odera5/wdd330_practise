@@ -16,11 +16,12 @@
     <header class="divider" id="header"></header>
 
     <main class="divider">
+      <p class="success hide"></p>
       <section class="products">
         <h2>Review & Place your Order</h2>
       </section>
       <section class="form-section">
-        <form>
+        <form name="formElement">
           <fieldset>
             <legend>Personal information</legend>
             <label for="first-name">First name:</label>
@@ -31,7 +32,7 @@
           <fieldset>
             <legend>Address</legend>
             <label for="street-address">Street address:</label>
-            <input type="text" required id="street-address" name="address" />
+            <input type="text" required id="street-address" name="street" />
             <label for="city">City:</label>
             <input type="text" required id="city" name="city" />
             <label for="state">State:</label>
@@ -41,7 +42,7 @@
               type="text"
               id="zipcode"
               required
-              name="zipcode"
+              name="zip"
               inputmode="numeric"
               autocomplete="postal-code"
             />
@@ -61,7 +62,7 @@
             <input
               type="text"
               id="date"
-              name="date"
+              name="expiration"
               placeholder="MM/YY"
               pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
               maxlength="5"
@@ -73,12 +74,12 @@
               type="text"
               id="security"
               required
-              name="security"
+              name="code"
               inputmode="numeric"
             />
           </fieldset>
           <fieldset>
-            <legend>order summary</legend>
+            <legend>Order summary</legend>
             <p>Subtotal: <span class="subtotal"></span></p>
             <p>Tax: <span class="tax">6%</span></p>
             <p>
@@ -90,7 +91,7 @@
             </p>
             <p>Order Total: <span class="total"></span></p>
           </fieldset>
-          <button type="submit">Checkout</button>
+          <button type="submit" id="checkoutSubmit">Checkout</button>
         </form>
       </section>
     </main>

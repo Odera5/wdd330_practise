@@ -1,12 +1,12 @@
 import { getProductId } from "./utils.mjs";
-import ProductData from "./ProductData.mjs";
+import ExternalServices from "./ExternalServices.mjs";
 import ProductDetails from "./product-detail.mjs";
 
 const queryParams = window.location.search;
 const params = new URLSearchParams(queryParams);
 const id = params.get("id");
 
-const dataSource = new ProductData();
+const dataSource = new ExternalServices();
 
 const product = new ProductDetails(id);
 product.init();

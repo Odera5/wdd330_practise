@@ -343,3 +343,13 @@ form label {
   display: block;
   margin-bottom: 0.3rem;
 }
+.success.hide {
+  display: none;
+}
+.success.show {
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: var(--small-font);
+}
