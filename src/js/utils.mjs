@@ -46,3 +46,29 @@ export async function loadHeaderFooter() {
   renderWithTemplate(headerTemplate, headerElement);
   renderWithTemplate(footerTemplate, footerElement);
 }
+
+export function alertMessage(message, scroll = true) {
+  const alertMessage = document.createElement("div");
+  alertMessage.className = "alert";
+
+  const text = document.createElement("p");
+  text.textContent = message;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.textContent = "X";
+  close.className = "closeBtn";
+  close.setAttribute("aria-label", "Dismiss message");
+  close.addEventListener("click", () => alertMessage.remove());
+  alertMessage.append(text, close);
+
+  const main = document.querySelector("main");
+  main.prepend(alertMessage);
+  if (scroll) window.scrollTo(0, 0);
+  return alertMessage;
+}
+
+export function removeAllAlerts() {
+  document
+    .querySelectorAll(".alert")
+    .forEach((alertMessage) => alertMessage.remove());
+}

@@ -1,4 +1,9 @@
-import { getLocalStorage } from "./utils.mjs";
+import {
+  getLocalStorage,
+  setLocalStorage,
+  alertMessage,
+  removeAllAlerts,
+} from "./utils.mjs";
 import ExternalServices from "./ExternalServices.mjs";
 
 const services = new ExternalServices();
@@ -48,7 +53,9 @@ export default class CheckoutProcess {
   }
 
   getOrderTotal(subtotal) {
-    this.shippingEstimate = 10 + (this.list.length - 1) * 2;
+    this.shippingEstimate = this.list.length
+      ? 10 + (this.list.length - 1) * 2
+      : 0;
     this.tax = (6 / 100) * subtotal;
     document.querySelector(".tax").textContent = "$" + this.tax.toFixed(2);
     document.querySelector(".shipping").textContent =
@@ -68,19 +75,37 @@ export default class CheckoutProcess {
 
     try {
       const response = await services.checkout(order);
-
+      console.log("checkout returned response", response);
       if (response) {
-        document.querySelector(".success").textContent =
-          response.message + " successfully.";
-        document.querySelector(".success").classList.add("show");
-        setTimeout(() => {
-          document.querySelector(".success").textContent = "";
-          document.querySelector(".success").classList.remove("show");
-        }, 3000);
+        setLocalStorage("so-cart", []);
+        window.location.href = "../checkout/success.html";
       }
-      console.log(response.message);
+
+      // if (response) {
+      //   document.querySelector(".success").textContent =
+      //     response.message + " successfully.";
+      //   document.querySelector(".success").classList.add("show");
+      //   setTimeout(() => {
+      //     document.querySelector(".success").textContent = "";
+      //     document.querySelector(".success").classList.remove("show");
+      //   }, 3000);
+      // }
     } catch (err) {
-      console.log(err);
+      removeAllAlerts();
+      const messages =
+        err.message && typeof err.message === "object"
+          ? Object.values(err.message)
+          : [err.message || "Unable to place your order."];
+
+      messages.forEach((message, index) => {
+        setTimeout(() => {
+          const alert = alertMessage(message);
+          setTimeout(() => {
+            console.log("Removing:", alert.textContent);
+            alert.remove();
+          }, 3000);
+        }, 3000 * index);
+      });
     }
   }
 }

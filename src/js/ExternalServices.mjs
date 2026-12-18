@@ -1,9 +1,16 @@
 const baseURL = import.meta.env.VITE_SERVER_URL;
-function convertToJson(res) {
+async function convertToJson(res) {
+  const jsonResponse = await res.json();
+  console.log(res.ok);
   if (res.ok) {
-    return res.json();
+    return jsonResponse;
   } else {
-    throw new Error("Bad Response");
+    console.log(jsonResponse);
+    throw {
+      name: "ServerError",
+      message: jsonResponse || "An error occurred",
+      status: res.status,
+    };
   }
 }
 
