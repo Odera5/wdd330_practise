@@ -19,6 +19,9 @@
   padding: 0;
   box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-body);
@@ -352,4 +355,17 @@ form label {
   background-color: var(--primary-color);
   color: white;
   font-size: var(--small-font);
+}
+.alert {
+  background-color: var(--primary-color);
+  display: flex;
+  color: white;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 5rem;
+  border-radius: 5px;
+  gap: 2rem;
+}
+.closeBtn {
+  margin: 0;
 }
